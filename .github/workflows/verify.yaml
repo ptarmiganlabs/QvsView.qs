@@ -69,9 +69,9 @@ jobs:
             - name: Package the light variant
               run: npm run pack:prod
 
-            # scripts/zip-extension.mjs can fail, or leave files out without a word, and still
-            # exit with 0, so the step above can pass without a usable zip. unzip fails when
-            # the archive is broken or one of these files is not in it.
+            # scripts/zip-extension.mjs looks at the files before it zips them. This looks at the
+            # finished zip: unzip fails when the archive is broken or one of these files is not
+            # in it.
             - name: Check the light variant
               run: unzip -t qvsview-qs.zip qvsview-qs.qext qvsview-qs.js dist/qvsview-qs.js
 

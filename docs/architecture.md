@@ -604,6 +604,10 @@ it into the extension folder and writes a one-line AMD stub beside it, which
 holds no token. `npm start` runs no post-build step, so for the dev server the
 `--config` flag is the only thing that gets the tokens replaced.
 
+`scripts/zip-extension.mjs` fails the build, and leaves no zip, when a part is
+missing: the manifest, the entry file, the bundle or `README.md`.
+`test/zip-extension.test.mjs` guards this.
+
 Build artefacts (`dist/`, `qvsview-qs-ext/`, `qvsview-qs.zip`) must not be
 edited by hand — they're regenerated.
 
