@@ -4,3 +4,7 @@ qvsview-qs-ext/
 *.zip
 package-lock.json
 bnf/
+
+# release-please writes these two in its own format
+CHANGELOG.md
+.release-please-manifest.json
