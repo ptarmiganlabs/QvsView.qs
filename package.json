@@ -64,7 +64,7 @@
         "eslint-plugin-jsdoc": "^62.9.0",
         "globals": "^17.4.0",
         "husky": "^9.1.7",
-        "lint-staged": "^16.4.0",
+        "lint-staged": "^17.7.1",
         "md-to-pdf": "^5.2.5",
         "mermaid": "^11.14.0",
         "prettier": "^3.8.3"
