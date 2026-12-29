@@ -90,6 +90,16 @@ QvsView.qs/
 
 Run in order: `npm run lint:fix` → `npm run format` → `npm test` → verify build works
 
+## Required checks
+
+A ruleset on `main` lets a pull request merge only when these checks have passed:
+
+- `Lint, test and package`, the job in `.github/workflows/verify.yaml`
+- `gitleaks`, the job in `.github/workflows/gitleaks.yaml`
+
+The ruleset knows them by these names. Renaming a job leaves every pull request waiting for a check
+that never reports.
+
 ## Build Tokens
 
 - `__BUILD_TYPE__`, `__PACKAGE_VERSION__`, `__BUILD_DATE__`, `__BUILD_VARIANT__` — names and values in `scripts/build-tokens.cjs`
