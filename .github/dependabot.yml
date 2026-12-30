@@ -1,0 +1,46 @@
+version: 2
+
+# Version updates, every Monday. Security updates need no file: GitHub proposes them on its own,
+# and neither the groups nor the week's wait below applies to them.
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      # A new release waits a week, so that one that turns out to be malicious has time to be found
+      # and withdrawn first.
+      cooldown:
+          default-days: 7
+      open-pull-requests-limit: 5
+      # The tools come in one pull request: its check lints, tests and builds with them. DOMPurify
+      # and Mermaid each get one of their own, since they ship to users and also have to be tried in
+      # Qlik Sense, which no check here does. Mermaid is a development dependency only because the
+      # build doesn't bundle it: the air-gapped variant carries a copy.
+      groups:
+          tools:
+              dependency-type: development
+              exclude-patterns:
+                  - mermaid
+      # release-please lists chore commits in the release notes, under Miscellaneous.
+      commit-message:
+          prefix: chore
+          include: scope
+
+    # The workflows pin every action to a commit, so nothing updates one, a security fix included,
+    # unless a pull request does. Dependabot rewrites the commit and the version in the comment
+    # after it.
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+      cooldown:
+          default-days: 7
+      groups:
+          github-actions:
+              patterns:
+                  - '*'
+      commit-message:
+          prefix: chore
+          include: scope
