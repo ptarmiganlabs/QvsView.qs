@@ -50,8 +50,10 @@ async function main() {
     try {
         await writeZip(output, extDir, zipName);
     } catch (err) {
-        // Leave no truncated zip behind to be uploaded by mistake.
+        // Leave no truncated zip behind to be uploaded by mistake. The zip may still be opening,
+        // which would create it after the rm, so wait until it is closed.
         output.destroy();
+        if (!output.closed) await new Promise((resolve) => output.once('close', resolve));
         await rm(zipName, { force: true });
         throw err;
     }
@@ -72,6 +74,8 @@ function writeZip(output, extDir, zipName) {
         const archive = archiver('zip', { zlib: { level: 9 } });
 
         output.on('close', () => {
+            // Closed by a failure, before the whole zip was written.
+            if (!output.writableFinished) return;
             console.log(`${archive.pointer()} total bytes`);
             console.log(`Successfully created ${zipName}`);
             resolve();

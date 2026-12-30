@@ -24,22 +24,53 @@ const FILES = {
     'qvsview-qs-ext/dist/qvsview-qs.js': 'const t = "production";\n',
 };
 
+/**
+ * Preloaded into the step, makes opening the zip slow, as on a busy machine. Node opens a file on a
+ * worker thread, and an open under way is carried out even when the process is exiting, so the exit
+ * waits for it here too.
+ */
+const SLOW_OPEN = `
+    const fs = require('node:fs');
+    const { open } = fs;
+    const { exit } = process;
+    let opening = false;
+    let exitCode;
+    fs.open = (file, ...args) => {
+        if (!String(file).endsWith('.zip')) return open(file, ...args);
+        const done = args.pop();
+        opening = true;
+        setTimeout(() => open(file, ...args, (...result) => {
+            opening = false;
+            done(...result);
+            if (exitCode !== undefined) exit(exitCode);
+        }), 100);
+    };
+    process.exit = (code) => {
+        if (opening) exitCode = code;
+        else exit(code);
+    };
+`;
+
 let dir;
 
 /**
  * Run the zip step in a new throwaway folder.
  *
  * @param {object} files - Each file's content, by its path in the folder.
+ * @param {string[]} [nodeArgs] - Arguments for Node itself, before the script.
  *
  * @returns {{status: number|null, output: string}} Its exit code, and what it printed.
  */
-function zip(files) {
+function zip(files, nodeArgs = []) {
     dir = mkdtempSync(join(tmpdir(), 'qvsview-qs-zip-'));
     for (const [file, content] of Object.entries(files)) {
         mkdirSync(dirname(join(dir, file)), { recursive: true });
         writeFileSync(join(dir, file), content);
     }
-    const result = spawnSync(process.execPath, [ZIP], { cwd: dir, encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [...nodeArgs, ZIP], {
+        cwd: dir,
+        encoding: 'utf8',
+    });
     return { status: result.status, output: `${result.stdout}${result.stderr}` };
 }
 
@@ -98,6 +129,20 @@ describe('scripts/zip-extension.mjs', () => {
             assert.equal(existsSync(join(dir, 'qvsview-qs.zip')), false);
         });
     }
+
+    test('leaves no empty zip when it fails before the zip is open', () => {
+        const slowly = ['--require', './slow-open.cjs'];
+        const slowOpen = { 'slow-open.cjs': SLOW_OPEN };
+        const failed = zip({ ...without('README.md'), ...slowOpen }, slowly);
+        assert.equal(failed.status, 1, failed.output);
+        assert.ok(!failed.output.includes('Successfully created'), failed.output);
+        assert.equal(existsSync(join(dir, 'qvsview-qs.zip')), false);
+        rmSync(dir, { recursive: true, force: true });
+
+        const made = zip({ ...FILES, ...slowOpen }, slowly);
+        assert.equal(made.status, 0, made.output);
+        assert.equal(entryNames().length, 4);
+    });
 
     test('leaves no zip from an earlier run when it fails', () => {
         const files = without('qvsview-qs-ext/qvsview-qs.qext');
