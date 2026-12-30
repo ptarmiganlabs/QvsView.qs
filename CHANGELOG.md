@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.7.2](https://github.com/ptarmiganlabs/QvsView.qs/compare/qvsview-qs-v0.7.1...qvsview-qs-v0.7.2) (2026-12-30)
+
+
+### Miscellaneous
+
+* add issue forms for bug reports and feature requests ([7516e60](https://github.com/ptarmiganlabs/QvsView.qs/commit/7516e6089aeb2a184bda7a985cd70e855bb90837))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([fe456fb](https://github.com/ptarmiganlabs/QvsView.qs/commit/fe456fbd0884b651793bf1faf87282fc1b1c5a0b))
+* **deps-dev:** bump terser from 5.46.1 to 5.51.4 ([b3f9080](https://github.com/ptarmiganlabs/QvsView.qs/commit/b3f90801cd97f240c6bad321b87f934f1bb78305))
+* **deps:** bump dompurify from 3.4.0 to 3.5.2 ([6469beb](https://github.com/ptarmiganlabs/QvsView.qs/commit/6469beb94d2defb241b369d8ad3b941a14bfe651))
+* **deps:** bump http-proxy-middleware from 2.0.9 to 2.0.12 ([b1200e0](https://github.com/ptarmiganlabs/QvsView.qs/commit/b1200e0dabe95a0d26d6be3625654c566a618220))
+* **deps:** bump postcss-selector-parser ([0623b27](https://github.com/ptarmiganlabs/QvsView.qs/commit/0623b27debb7a43d37dea09dae85f565cc2e576d))
+* **deps:** bump the github-actions group with 8 updates ([5fdb81e](https://github.com/ptarmiganlabs/QvsView.qs/commit/5fdb81ebda1c1d21f586aefe66d21eca38125191))
+* **deps:** bump webpack-dev-middleware from 7.4.5 to 7.4.6 ([63f2cf8](https://github.com/ptarmiganlabs/QvsView.qs/commit/63f2cf83ac32d956ce4f029b3e7ce8c4ff35df19))
+* fail the zip step when it cannot make a whole zip ([b57661f](https://github.com/ptarmiganlabs/QvsView.qs/commit/b57661f1dfad7236295bb7d0ed531fbf825797b0))
+* hold the secret scan in place ([b79ceb9](https://github.com/ptarmiganlabs/QvsView.qs/commit/b79ceb94d05b58b198fd639a53c3494c97ac980f))
+* leave no empty zip when packaging fails early ([599a57a](https://github.com/ptarmiganlabs/QvsView.qs/commit/599a57ad7ae21be03a7384ce9d980f5ac7e1f6ec))
+* replace build tokens through nebula's replacementStrings ([2cf5168](https://github.com/ptarmiganlabs/QvsView.qs/commit/2cf5168aee4a0c9a2d8fbd0ca6b875e53fae8d0c))
+* run release-please-action v5.0.0, which can tag a draft ([ca55b67](https://github.com/ptarmiganlabs/QvsView.qs/commit/ca55b671fa85a8f88f6c407ca0827ea41d6bb938))
+* scan staged changes with gitleaks git, and fetch no package from the hook ([3148291](https://github.com/ptarmiganlabs/QvsView.qs/commit/314829173e28e1be5fdeb2ff59915d3f996b6501))
+* tag each release when release-please creates its draft ([2a1ad28](https://github.com/ptarmiganlabs/QvsView.qs/commit/2a1ad28cae378a2cbc21542f7d93b95b246797e2))
+* use the organisation's default FUNDING.yml ([1331319](https://github.com/ptarmiganlabs/QvsView.qs/commit/13313198b69f23feef841c17b174516298cc513a))
+
+
+### Documentation
+
+* add sponsor section to README ([ceedff1](https://github.com/ptarmiganlabs/QvsView.qs/commit/ceedff13eb1e11979384e5349b23855f538e4092))
+* name the checks that a merge requires ([fdf65be](https://github.com/ptarmiganlabs/QvsView.qs/commit/fdf65be59709060de817375fc5e0050a07afd4fe))
+* show the demo GIF under the README header ([ccd1aeb](https://github.com/ptarmiganlabs/QvsView.qs/commit/ccd1aebbc5c99a9ee0b0cb0193d0bbc37bea7fba))
+
 ## [0.7.1](https://github.com/ptarmiganlabs/QvsView.qs/compare/qvsview-qs-v0.7.0...qvsview-qs-v0.7.1) (2026-04-27)
 
 
